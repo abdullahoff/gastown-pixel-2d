@@ -1,0 +1,260 @@
+/* Pixel Art UI Components */
+
+/* CSS Custom Properties for pixel palette */
+:root {
+  --pixel-bg: #4b3723;
+  --pixel-bg-light: #5c4833;
+  --pixel-border: #4a3a2a;
+  --pixel-border-light: #6b5a4a;
+  --pixel-gold: #ffd700;
+  --pixel-text: #e0e0e0;
+  --pixel-text-dim: #888888;
+  --pixel-red: #ff3333;
+  --pixel-green: #4ade80;
+  --pixel-blue: #3498db;
+  --pixel-orange: #e67e22;
+  --pixel-purple: #9b59b6;
+  --pixel-teal: #1abc9c;
+  --pixel-yellow: #ffd700;
+}
+
+/* Core pixel panel - sharp corners, stacked box-shadows for pixel border effect */
+.pixel-panel {
+  background: var(--pixel-bg);
+  border: 3px solid var(--pixel-border);
+  box-shadow:
+    /* Outer shadow - bottom/right for depth */
+    3px 3px 0px 0px rgba(0, 0, 0, 0.5),
+    /* Inner highlight - top/left */
+    inset 1px 1px 0px 0px rgba(255, 255, 255, 0.05),
+    /* Inner shadow - bottom/right */
+    inset -1px -1px 0px 0px rgba(0, 0, 0, 0.3);
+  image-rendering: pixelated;
+}
+
+/* Pixel button */
+.pixel-button {
+  background: var(--pixel-bg-light);
+  border: 2px solid var(--pixel-border);
+  color: var(--pixel-text);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+  box-shadow:
+    2px 2px 0px 0px rgba(0, 0, 0, 0.4),
+    inset 1px 1px 0px 0px rgba(255, 255, 255, 0.1);
+  transition: none; /* No smooth transitions - pixel aesthetic */
+  image-rendering: pixelated;
+}
+
+.pixel-button:hover {
+  background: var(--pixel-border);
+  border-color: var(--pixel-border-light);
+  box-shadow:
+    2px 2px 0px 0px rgba(0, 0, 0, 0.4),
+    inset 1px 1px 0px 0px rgba(255, 255, 255, 0.15);
+}
+
+.pixel-button:active {
+  background: var(--pixel-bg);
+  box-shadow:
+    0px 0px 0px 0px rgba(0, 0, 0, 0.4),
+    inset 2px 2px 0px 0px rgba(0, 0, 0, 0.3);
+  transform: translate(1px, 1px);
+}
+
+/* Pixel divider - diamond shape made with borders */
+.pixel-diamond {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border: 3px solid transparent;
+  border-bottom-color: var(--pixel-text-dim);
+  position: relative;
+  top: -3px;
+  margin: 0 6px;
+}
+.pixel-diamond::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 3px;
+  width: 0;
+  height: 0;
+  border: 3px solid transparent;
+  border-top-color: var(--pixel-text-dim);
+}
+
+/* Pixel status dot */
+.pixel-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  image-rendering: pixelated;
+}
+
+.pixel-dot--green {
+  background: var(--pixel-green);
+  box-shadow: 0 0 4px var(--pixel-green);
+}
+
+.pixel-dot--red {
+  background: var(--pixel-red);
+  box-shadow: 0 0 4px var(--pixel-red);
+}
+
+/* Blinking animation for status dot */
+@keyframes pixel-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.pixel-dot--blink {
+  animation: pixel-blink 1s step-end infinite;
+}
+
+/* Pixel event type icons (small colored squares) */
+.pixel-event-icon {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.pixel-event-icon--info { background: var(--pixel-blue); }
+.pixel-event-icon--warning { background: var(--pixel-yellow); }
+.pixel-event-icon--error { background: var(--pixel-red); }
+.pixel-event-icon--success { background: var(--pixel-green); }
+
+/* CRT scanline overlay for terminals */
+.pixel-scanlines {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  z-index: 10;
+}
+
+/* Pixel resize grip (4-dot pattern) */
+.pixel-resize-grip {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 10px;
+  height: 10px;
+  cursor: se-resize;
+  /* 4-dot pattern using box-shadow */
+  background: transparent;
+}
+.pixel-resize-grip::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  height: 2px;
+  background: var(--pixel-text-dim);
+  box-shadow:
+    -4px 0 0 var(--pixel-text-dim),
+    0 -4px 0 var(--pixel-text-dim),
+    -4px -4px 0 var(--pixel-text-dim);
+}
+
+/* Pixel window controls */
+.pixel-window-control {
+  width: 10px;
+  height: 10px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 6px;
+  font-family: 'Press Start 2P', monospace;
+  transition: none;
+  padding: 0;
+  background: none;
+}
+
+.pixel-window-control--minimize {
+  border-color: var(--pixel-text-dim);
+  color: var(--pixel-text-dim);
+}
+.pixel-window-control--minimize:hover {
+  border-color: var(--pixel-text);
+  color: var(--pixel-text);
+}
+
+.pixel-window-control--close {
+  border-color: var(--pixel-red);
+  color: var(--pixel-red);
+}
+.pixel-window-control--close:hover {
+  background: var(--pixel-red);
+  color: var(--pixel-bg);
+}
+
+/* Legend */
+.legend {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #e0e0e0;
+  background: rgba(75, 55, 35, 0.9);
+  border: 2px solid #4a3a2a;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.1), inset -1px -1px 0 rgba(0,0,0,0.3), 2px 2px 0 rgba(0,0,0,0.4);
+  padding: 6px 8px;
+  image-rendering: pixelated;
+  min-width: 120px;
+}
+
+.legend-header {
+  cursor: pointer;
+  color: #ffd700;
+  font-size: 7px;
+  letter-spacing: 1px;
+  padding: 2px 0;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-section {
+  color: #aaa;
+  font-size: 6px;
+  margin-top: 6px;
+  margin-bottom: 3px;
+  letter-spacing: 0.5px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 6px;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.legend-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+}
