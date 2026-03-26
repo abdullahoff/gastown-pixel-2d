@@ -2,7 +2,7 @@
 
 A game-like UI for orchestrating and observing multi-agent systems.
 
-![screenshot](screenshot.png)
+![demo](demo.gif)
 
 ## Why a game?
 
